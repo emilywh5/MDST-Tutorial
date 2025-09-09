@@ -1,0 +1,44 @@
+   151.3ms (setup:858): 2025-09-07 13:18:40
+   151.4ms (setup:859): /usr/bin/pipx install xyz
+   151.4ms (setup:860): pipx version is 1.4.3
+   151.5ms (setup:861): Default python interpreter is '/usr/bin/python3'
+   152.1ms (package_name_from_spec:370): Determined package name: xyz
+   152.1ms (package_name_from_spec:371): Package name determined in 0.0s
+   152.9ms (run_subprocess:168): running /usr/bin/python3 -m venv --without-pip /home/ecw31/.local/share/pipx/venvs/xyz
+   248.3ms (run_subprocess:190): stdout:
+   248.4ms (run_subprocess:192): stderr:
+   248.4ms (run_subprocess:193): returncode: 0
+   248.8ms (run_subprocess:168): running <checking pip's availability>
+   279.7ms (run_subprocess:190): stdout: ModuleSpec(name='pip', loader=<_frozen_importlib_external.SourceFileLoader object at 0x792ee06e3d40>, origin='/home/ecw31/.local/share/pipx/shared/lib/python3.12/site-packages/pip/__init__.py', submodule_search_locations=['/home/ecw31/.local/share/pipx/shared/lib/python3.12/site-packages/pip'])
+   279.9ms (run_subprocess:193): returncode: 0
+   280.1ms (run_subprocess:168): running /home/ecw31/.local/share/pipx/venvs/xyz/bin/python -c import sysconfig; print(sysconfig.get_path('purelib'))
+   304.9ms (run_subprocess:190): stdout: /home/ecw31/.local/share/pipx/venvs/xyz/lib/python3.12/site-packages
+   305.1ms (run_subprocess:193): returncode: 0
+   305.4ms (run_subprocess:168): running /home/ecw31/.local/share/pipx/shared/bin/python -c import sysconfig; print(sysconfig.get_path('purelib'))
+   331.5ms (run_subprocess:190): stdout: /home/ecw31/.local/share/pipx/shared/lib/python3.12/site-packages
+   331.7ms (run_subprocess:193): returncode: 0
+   332.2ms (run_subprocess:168): running /home/ecw31/.local/share/pipx/venvs/xyz/bin/python --version
+   334.4ms (run_subprocess:190): stdout: Python 3.12.3
+   334.4ms (run_subprocess:192): stderr:
+   334.4ms (run_subprocess:193): returncode: 0
+   334.7ms (_parsed_package_to_package_or_url:137): cleaned package spec: xyz
+   335.2ms (run_subprocess:168): running /home/ecw31/.local/share/pipx/venvs/xyz/bin/python -m pip --no-input install xyz
+  1005.5ms (run_subprocess:193): returncode: 1
+  1005.9ms (subprocess_post_check_handle_pip_error:327): '/home/ecw31/.local/share/pipx/venvs/xyz/bin/python -m pip --no-input install xyz' failed
+  1006.3ms (subprocess_post_check_handle_pip_error:342): Fatal error from pip prevented installation. Full pip output in file:
+    /home/ecw31/.local/state/pipx/log/cmd_2025-09-07_13.18.40_pip_errors.log
+  1007.1ms (rmdir:55): removing directory /home/ecw31/.local/share/pipx/venvs/xyz
+  1009.3ms (cli:924): PipxError: Error installing xyz.
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/pipx/main.py", line 921, in cli
+    return run_pipx_command(parsed_pipx_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pipx/main.py", line 219, in run_pipx_command
+    return commands.install(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pipx/commands/install.py", line 91, in install
+    venv.install_package(
+  File "/usr/lib/python3/dist-packages/pipx/venv.py", line 254, in install_package
+    raise PipxError(f"Error installing {full_package_description(package_name, package_or_url)}.")
+pipx.util.PipxError: Error installing xyz.
+  1029.4ms (cli:932): pipx finished.
